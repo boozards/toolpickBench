@@ -1,0 +1,8 @@
+.venv/
+.env
+solution/
+tests/
+corpus/oracle_specs/
+*.expected.json
+results/
+__pycache__/
