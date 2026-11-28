@@ -140,7 +140,7 @@ def parse_with_gemini(task: TaskSpec, content: str, model: str | None = None) ->
     from google import genai
 
     client = genai.Client(api_key=api_key)
-    model_name = model or os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+    model_name = model or os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
     prompt = (
         f"Task ID: {task.task_id}\n"
         f"Objective: {task.objective}\n\n"

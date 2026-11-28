@@ -43,7 +43,7 @@ class GeminiToolSelector:
         if not api_key:
             raise RuntimeError("GEMINI_API_KEY is required for GeminiToolSelector")
         self.client = genai.Client(api_key=api_key)
-        self.model = model or os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+        self.model = model or os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
 
     async def choose_tool(
         self,
