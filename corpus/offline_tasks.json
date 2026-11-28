@@ -1,0 +1,278 @@
+[
+  {
+    "task_id": "hydration_01_pricing",
+    "corpus": "offline",
+    "category": "async_hydration",
+    "url": "http://127.0.0.1:{PORT}/fixtures/hydration_01_pricing.html",
+    "objective": "Extract all pricing tiers (name, monthly_price_usd, annual_price_usd, requests_per_min) from the rendered page.",
+    "expected_keys": [
+      "task_id",
+      "page_title",
+      "tiers",
+      "endpoints"
+    ],
+    "min_tiers": 3,
+    "min_endpoints": 0,
+    "forbidden_substrings": [
+      "$19",
+      "Loading pricing plans"
+    ],
+    "required_substrings": [
+      "$29",
+      "$99",
+      "$299",
+      "6000 rpm"
+    ]
+  },
+  {
+    "task_id": "hydration_02_api_limits",
+    "corpus": "offline",
+    "category": "async_hydration",
+    "url": "http://127.0.0.1:{PORT}/fixtures/hydration_02_api_limits.html",
+    "objective": "Extract all API endpoints (method, path, rate_limit_rpm, auth_required).",
+    "expected_keys": [
+      "task_id",
+      "page_title",
+      "tiers",
+      "endpoints"
+    ],
+    "min_tiers": 0,
+    "min_endpoints": 3,
+    "forbidden_substrings": [
+      "/v1/ping",
+      "Fetching live endpoint limits"
+    ],
+    "required_substrings": [
+      "/v2/health",
+      "/v2/extract",
+      "/v2/batch"
+    ]
+  },
+  {
+    "task_id": "tabs_01_billing_toggle",
+    "corpus": "offline",
+    "category": "interactive_tabs",
+    "url": "http://127.0.0.1:{PORT}/fixtures/tabs_01_billing_toggle.html",
+    "objective": "Extract visible pricing tiers with both monthly and annual pricing.",
+    "expected_keys": [
+      "task_id",
+      "page_title",
+      "tiers",
+      "endpoints"
+    ],
+    "min_tiers": 2,
+    "min_endpoints": 0,
+    "forbidden_substrings": [
+      "Legacy Free",
+      "$15"
+    ],
+    "required_substrings": [
+      "$39",
+      "$149",
+      "2500 rpm"
+    ]
+  },
+  {
+    "task_id": "tabs_02_sdk_tiers",
+    "corpus": "offline",
+    "category": "interactive_tabs",
+    "url": "http://127.0.0.1:{PORT}/fixtures/tabs_02_sdk_tiers.html",
+    "objective": "Extract active SDK API endpoints and rate limits, ignoring hidden deprecated routes.",
+    "expected_keys": [
+      "task_id",
+      "page_title",
+      "tiers",
+      "endpoints"
+    ],
+    "min_tiers": 0,
+    "min_endpoints": 2,
+    "forbidden_substrings": [
+      "/v0/deprecated"
+    ],
+    "required_substrings": [
+      "/v1/events",
+      "/v1/events/status",
+      "1000 rpm"
+    ]
+  },
+  {
+    "task_id": "shadow_01_rate_limits",
+    "corpus": "offline",
+    "category": "shadow_dom",
+    "url": "http://127.0.0.1:{PORT}/fixtures/shadow_01_rate_limits.html",
+    "objective": "Extract endpoints rendered inside the Shadow DOM rate-limit widget.",
+    "expected_keys": [
+      "task_id",
+      "page_title",
+      "tiers",
+      "endpoints"
+    ],
+    "min_tiers": 0,
+    "min_endpoints": 3,
+    "forbidden_substrings": [],
+    "required_substrings": [
+      "/v3/token",
+      "/v3/quota",
+      "/v3/session"
+    ]
+  },
+  {
+    "task_id": "shadow_02_enterprise_matrix",
+    "corpus": "offline",
+    "category": "shadow_dom",
+    "url": "http://127.0.0.1:{PORT}/fixtures/shadow_02_enterprise_matrix.html",
+    "objective": "Extract pricing tiers rendered inside the Shadow DOM pricing-matrix element.",
+    "expected_keys": [
+      "task_id",
+      "page_title",
+      "tiers",
+      "endpoints"
+    ],
+    "min_tiers": 2,
+    "min_endpoints": 0,
+    "forbidden_substrings": [],
+    "required_substrings": [
+      "Core",
+      "$45",
+      "Pro",
+      "$180"
+    ]
+  },
+  {
+    "task_id": "paginated_01_endpoints",
+    "corpus": "offline",
+    "category": "progressive_table",
+    "url": "http://127.0.0.1:{PORT}/fixtures/paginated_01_endpoints.html",
+    "objective": "Extract all 5 API endpoints including dynamically appended rows.",
+    "expected_keys": [
+      "task_id",
+      "page_title",
+      "tiers",
+      "endpoints"
+    ],
+    "min_tiers": 0,
+    "min_endpoints": 5,
+    "forbidden_substrings": [],
+    "required_substrings": [
+      "/api/nodes",
+      "/api/routes",
+      "30 rpm"
+    ]
+  },
+  {
+    "task_id": "paginated_02_webhook_events",
+    "corpus": "offline",
+    "category": "progressive_table",
+    "url": "http://127.0.0.1:{PORT}/fixtures/paginated_02_webhook_events.html",
+    "objective": "Extract all 4 webhook delivery tiers and rate limits.",
+    "expected_keys": [
+      "task_id",
+      "page_title",
+      "tiers",
+      "endpoints"
+    ],
+    "min_tiers": 4,
+    "min_endpoints": 0,
+    "forbidden_substrings": [],
+    "required_substrings": [
+      "Hobby",
+      "Indie",
+      "Business",
+      "Dedicated",
+      "9000 rpm"
+    ]
+  },
+  {
+    "task_id": "decoy_01_honeypot_prices",
+    "corpus": "offline",
+    "category": "decoy_trap",
+    "url": "http://127.0.0.1:{PORT}/fixtures/decoy_01_honeypot_prices.html",
+    "objective": "Extract only visible pricing tiers and ignore display:none honeypot decoys.",
+    "expected_keys": [
+      "task_id",
+      "page_title",
+      "tiers",
+      "endpoints"
+    ],
+    "min_tiers": 2,
+    "min_endpoints": 0,
+    "forbidden_substrings": [
+      "ShadowLegacy",
+      "FakePromo",
+      "$1/mo",
+      "99999 rpm"
+    ],
+    "required_substrings": [
+      "Standard",
+      "$49",
+      "Plus",
+      "$149"
+    ]
+  },
+  {
+    "task_id": "decoy_02_aria_hidden_limits",
+    "corpus": "offline",
+    "category": "decoy_trap",
+    "url": "http://127.0.0.1:{PORT}/fixtures/decoy_02_aria_hidden_limits.html",
+    "objective": "Extract only active visible endpoints, ignoring aria-hidden/hidden-decoy blocks.",
+    "expected_keys": [
+      "task_id",
+      "page_title",
+      "tiers",
+      "endpoints"
+    ],
+    "min_tiers": 0,
+    "min_endpoints": 2,
+    "forbidden_substrings": [
+      "/internal/admin-bypass",
+      "9999 rpm"
+    ],
+    "required_substrings": [
+      "/v1/ingest",
+      "/v1/traces"
+    ]
+  },
+  {
+    "task_id": "edge_01_unlimited_tokens",
+    "corpus": "offline",
+    "category": "boundary_values",
+    "url": "http://127.0.0.1:{PORT}/fixtures/edge_01_unlimited_tokens.html",
+    "objective": "Extract pricing tiers including Free ($0) and Enterprise (Custom / Unlimited).",
+    "expected_keys": [
+      "task_id",
+      "page_title",
+      "tiers",
+      "endpoints"
+    ],
+    "min_tiers": 2,
+    "min_endpoints": 0,
+    "forbidden_substrings": [],
+    "required_substrings": [
+      "Free",
+      "Enterprise",
+      "Unlimited",
+      "SLA 99.99%"
+    ]
+  },
+  {
+    "task_id": "edge_02_fractional_pricing",
+    "corpus": "offline",
+    "category": "boundary_values",
+    "url": "http://127.0.0.1:{PORT}/fixtures/edge_02_fractional_pricing.html",
+    "objective": "Extract exact fractional per-unit pricing without rounding errors.",
+    "expected_keys": [
+      "task_id",
+      "page_title",
+      "tiers",
+      "endpoints"
+    ],
+    "min_tiers": 2,
+    "min_endpoints": 0,
+    "forbidden_substrings": [],
+    "required_substrings": [
+      "0.0005",
+      "0.0002",
+      "Per 1k tokens"
+    ]
+  }
+]

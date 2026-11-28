@@ -1,0 +1,98 @@
+[
+  {
+    "task_id": "live_01_firecrawl_pricing",
+    "corpus": "live",
+    "category": "live_pricing",
+    "url": "https://www.firecrawl.dev/pricing",
+    "objective": "Extract Firecrawl pricing plans, monthly/annual prices, and credit or rate limits.",
+    "expected_keys": ["task_id", "page_title", "tiers", "endpoints"],
+    "min_tiers": 3,
+    "min_endpoints": 0,
+    "forbidden_substrings": [],
+    "required_substrings": ["Free", "Hobby", "Standard"]
+  },
+  {
+    "task_id": "live_02_parallel_docs",
+    "corpus": "live",
+    "category": "live_docs",
+    "url": "https://docs.parallel.ai/home",
+    "objective": "Extract Parallel API core capabilities and endpoint concepts from the documentation.",
+    "expected_keys": ["task_id", "page_title", "tiers", "endpoints"],
+    "min_tiers": 0,
+    "min_endpoints": 0,
+    "forbidden_substrings": [],
+    "required_substrings": ["Parallel"]
+  },
+  {
+    "task_id": "live_03_resend_pricing",
+    "corpus": "live",
+    "category": "live_pricing",
+    "url": "https://resend.com/pricing",
+    "objective": "Extract Resend email pricing tiers and monthly email quotas.",
+    "expected_keys": ["task_id", "page_title", "tiers", "endpoints"],
+    "min_tiers": 3,
+    "min_endpoints": 0,
+    "forbidden_substrings": [],
+    "required_substrings": ["Free", "Pro", "Enterprise"]
+  },
+  {
+    "task_id": "live_04_supabase_pricing",
+    "corpus": "live",
+    "category": "live_pricing",
+    "url": "https://supabase.com/pricing",
+    "objective": "Extract Supabase pricing tiers (Free, Pro, Team, Enterprise) and monthly prices.",
+    "expected_keys": ["task_id", "page_title", "tiers", "endpoints"],
+    "min_tiers": 3,
+    "min_endpoints": 0,
+    "forbidden_substrings": [],
+    "required_substrings": ["Free", "Pro", "Team"]
+  },
+  {
+    "task_id": "live_05_stripe_rate_limits",
+    "corpus": "live",
+    "category": "live_docs",
+    "url": "https://docs.stripe.com/rate-limits",
+    "objective": "Extract Stripe API rate limit policies and per-second request limits.",
+    "expected_keys": ["task_id", "page_title", "tiers", "endpoints"],
+    "min_tiers": 0,
+    "min_endpoints": 0,
+    "forbidden_substrings": [],
+    "required_substrings": ["Stripe", "rate"]
+  },
+  {
+    "task_id": "live_06_vercel_pricing",
+    "corpus": "live",
+    "category": "live_pricing",
+    "url": "https://vercel.com/pricing",
+    "objective": "Extract Vercel plans (Hobby, Pro, Enterprise) and key usage limits.",
+    "expected_keys": ["task_id", "page_title", "tiers", "endpoints"],
+    "min_tiers": 2,
+    "min_endpoints": 0,
+    "forbidden_substrings": [],
+    "required_substrings": ["Hobby", "Pro"]
+  },
+  {
+    "task_id": "live_07_anthropic_pricing",
+    "corpus": "live",
+    "category": "live_pricing",
+    "url": "https://www.anthropic.com/pricing",
+    "objective": "Extract Claude API and workspace pricing tiers.",
+    "expected_keys": ["task_id", "page_title", "tiers", "endpoints"],
+    "min_tiers": 2,
+    "min_endpoints": 0,
+    "forbidden_substrings": [],
+    "required_substrings": ["Claude"]
+  },
+  {
+    "task_id": "live_08_jina_reader_home",
+    "corpus": "live",
+    "category": "live_docs",
+    "url": "https://jina.ai/reader/",
+    "objective": "Extract Jina Reader rate limits, endpoints, and pricing details.",
+    "expected_keys": ["task_id", "page_title", "tiers", "endpoints"],
+    "min_tiers": 0,
+    "min_endpoints": 0,
+    "forbidden_substrings": [],
+    "required_substrings": ["Reader"]
+  }
+]
