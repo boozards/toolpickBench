@@ -94,5 +94,77 @@
     "min_endpoints": 0,
     "forbidden_substrings": [],
     "required_substrings": ["Reader"]
+  },
+  {
+    "task_id": "live_09_modal_pricing",
+    "corpus": "live",
+    "category": "live_pricing",
+    "url": "https://modal.com/pricing",
+    "objective": "Extract Modal serverless compute pricing plans and GPU/CPU rates.",
+    "expected_keys": ["task_id", "page_title", "tiers", "endpoints"],
+    "min_tiers": 2,
+    "min_endpoints": 0,
+    "forbidden_substrings": [],
+    "required_substrings": ["Starter", "Team"]
+  },
+  {
+    "task_id": "live_10_posthog_pricing",
+    "corpus": "live",
+    "category": "live_pricing",
+    "url": "https://posthog.com/pricing",
+    "objective": "Extract PostHog product analytics pricing tiers and free monthly event allowances.",
+    "expected_keys": ["task_id", "page_title", "tiers", "endpoints"],
+    "min_tiers": 2,
+    "min_endpoints": 0,
+    "forbidden_substrings": [],
+    "required_substrings": ["PostHog"]
+  },
+  {
+    "task_id": "live_11_neon_pricing",
+    "corpus": "live",
+    "category": "live_pricing",
+    "url": "https://neon.tech/pricing",
+    "objective": "Extract Neon serverless Postgres pricing plans, compute hours, and storage rates.",
+    "expected_keys": ["task_id", "page_title", "tiers", "endpoints"],
+    "min_tiers": 3,
+    "min_endpoints": 0,
+    "forbidden_substrings": [],
+    "required_substrings": ["Free", "Launch", "Scale"]
+  },
+  {
+    "task_id": "live_12_clerk_pricing",
+    "corpus": "live",
+    "category": "live_pricing",
+    "url": "https://clerk.com/pricing",
+    "objective": "Extract Clerk authentication pricing tiers and monthly active user (MAU) allowances.",
+    "expected_keys": ["task_id", "page_title", "tiers", "endpoints"],
+    "min_tiers": 2,
+    "min_endpoints": 0,
+    "forbidden_substrings": [],
+    "required_substrings": ["Free", "Pro"]
+  },
+  {
+    "task_id": "live_13_cloudflare_workers_pricing",
+    "corpus": "live",
+    "category": "live_docs",
+    "url": "https://developers.cloudflare.com/workers/platform/pricing/",
+    "objective": "Extract Cloudflare Workers Free and Paid plan request limits and pricing.",
+    "expected_keys": ["task_id", "page_title", "tiers", "endpoints"],
+    "min_tiers": 2,
+    "min_endpoints": 0,
+    "forbidden_substrings": [],
+    "required_substrings": ["Workers", "Free", "Paid"]
+  },
+  {
+    "task_id": "live_14_telnyx_pricing",
+    "corpus": "live",
+    "category": "live_pricing",
+    "url": "https://telnyx.com/pricing",
+    "objective": "Extract Telnyx communications API pricing categories and rates.",
+    "expected_keys": ["task_id", "page_title", "tiers", "endpoints"],
+    "min_tiers": 0,
+    "min_endpoints": 0,
+    "forbidden_substrings": [],
+    "required_substrings": ["Telnyx"]
   }
 ]

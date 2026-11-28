@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>PulseAPI Rate Limits</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem; }
+    .hidden-decoy { display: none; }
+    .visually-hidden { visibility: hidden; position: absolute; left: -9999px; }
+    table { border-collapse: collapse; width: 100%; margin-top: 1rem; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+  </style>
+</head>
+<body>
+  <h1>PulseAPI Rate Limits</h1>
+  
+            <noscript><p>Legacy v1: GET /v1/ping (10 rpm)</p></noscript>
+            <div id="api-table">Fetching live endpoint limits...</div>
+            
+  <script>
+  
+            setTimeout(() => {
+              document.getElementById('api-table').innerHTML = `
+                <table>
+                  <thead><tr><th>Method</th><th>Path</th><th>Rate Limit</th><th>Auth</th></tr></thead>
+                  <tbody>
+                    <tr><td>GET</td><td>/v2/health</td><td>600 rpm</td><td>false</td></tr>
+                    <tr><td>POST</td><td>/v2/extract</td><td>120 rpm</td><td>true</td></tr>
+                    <tr><td>POST</td><td>/v2/batch</td><td>30 rpm</td><td>true</td></tr>
+                  </tbody>
+                </table>
+              `;
+            }, 350);
+            
+  </script>
+</body>
+</html>

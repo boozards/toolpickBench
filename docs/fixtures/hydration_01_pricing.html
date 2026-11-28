@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>NovaCloud Pricing</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem; }
+    .hidden-decoy { display: none; }
+    .visually-hidden { visibility: hidden; position: absolute; left: -9999px; }
+    table { border-collapse: collapse; width: 100%; margin-top: 1rem; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+  </style>
+</head>
+<body>
+  <h1>NovaCloud Pricing</h1>
+  
+            <noscript><div class="stale-ssr">Starter: $19/mo (100 rpm)</div></noscript>
+            <div id="pricing-root"><p class="loading">Loading pricing plans...</p></div>
+            
+  <script>
+  
+            setTimeout(() => {
+              document.getElementById('pricing-root').innerHTML = `
+                <table>
+                  <thead><tr><th>Plan</th><th>Monthly</th><th>Annual</th><th>Rate Limit</th></tr></thead>
+                  <tbody>
+                    <tr><td>Starter</td><td>$29</td><td>$290</td><td>300 rpm</td></tr>
+                    <tr><td>Growth</td><td>$99</td><td>$990</td><td>1500 rpm</td></tr>
+                    <tr><td>Scale</td><td>$299</td><td>$2990</td><td>6000 rpm</td></tr>
+                  </tbody>
+                </table>
+              `;
+            }, 300);
+            
+  </script>
+</body>
+</html>

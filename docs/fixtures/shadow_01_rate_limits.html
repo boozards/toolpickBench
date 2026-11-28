@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Gatekeeper Shadow API</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem; }
+    .hidden-decoy { display: none; }
+    .visually-hidden { visibility: hidden; position: absolute; left: -9999px; }
+    table { border-collapse: collapse; width: 100%; margin-top: 1rem; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+  </style>
+</head>
+<body>
+  <h1>Gatekeeper Shadow API</h1>
+  
+            <p>See interactive rate-limit widget below.</p>
+            <rate-limit-widget></rate-limit-widget>
+            
+  <script>
+  
+            class RateLimitWidget extends HTMLElement {
+              connectedCallback() {
+                const shadow = this.attachShadow({ mode: 'open' });
+                shadow.innerHTML = `
+                  <table>
+                    <tr><th>Method</th><th>Path</th><th>RPM</th><th>Auth</th></tr>
+                    <tr><td>POST</td><td>/v3/token</td><td>240 rpm</td><td>true</td></tr>
+                    <tr><td>GET</td><td>/v3/quota</td><td>1200 rpm</td><td>true</td></tr>
+                    <tr><td>DELETE</td><td>/v3/session</td><td>60 rpm</td><td>true</td></tr>
+                  </table>
+                `;
+              }
+            }
+            customElements.define('rate-limit-widget', RateLimitWidget);
+            
+  </script>
+</body>
+</html>

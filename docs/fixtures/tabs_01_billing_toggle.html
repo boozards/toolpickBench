@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>VectorDB Cloud Plans</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem; }
+    .hidden-decoy { display: none; }
+    .visually-hidden { visibility: hidden; position: absolute; left: -9999px; }
+    table { border-collapse: collapse; width: 100%; margin-top: 1rem; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+  </style>
+</head>
+<body>
+  <h1>VectorDB Cloud Plans</h1>
+  
+            <div class="hidden-decoy">Legacy Free: $15/mo (50 rpm)</div>
+            <div id="tabs">
+              <button id="btn-monthly" onclick="showTab('monthly')">Monthly</button>
+              <button id="btn-annual" onclick="showTab('annual')">Annual</button>
+            </div>
+            <div id="panel-monthly">
+              <table>
+                <tr><th>Tier</th><th>Monthly</th><th>Annual</th><th>RPM</th></tr>
+                <tr><td>Dev</td><td>$39</td><td>$390</td><td>500 rpm</td></tr>
+                <tr><td>Team</td><td>$149</td><td>$1490</td><td>2500 rpm</td></tr>
+              </table>
+            </div>
+            
+  <script>
+  
+            function showTab(mode) {
+              document.getElementById('panel-monthly').setAttribute('data-mode', mode);
+            }
+            
+  </script>
+</body>
+</html>

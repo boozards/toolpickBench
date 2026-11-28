@@ -1,0 +1,64 @@
+{
+  "corpus": "live",
+  "generated_at_utc": "2026-11-28T13:28:43.164829+00:00",
+  "recommended_default": "parallel",
+  "tools": [
+    {
+      "tool": "firecrawl",
+      "pass_at_1": 0.0,
+      "pass_at_3": 0.0,
+      "silent_failure_rate": 0.0,
+      "p95_latency_ms": 1024.2,
+      "avg_tokens": 0,
+      "strong_categories": [],
+      "avoid_when": [
+        "live_docs",
+        "live_pricing"
+      ],
+      "notes": "Pass@3=0%, silent_failure=0%, p95=1024.2ms"
+    },
+    {
+      "tool": "jina",
+      "pass_at_1": 0.9286,
+      "pass_at_3": 0.9286,
+      "silent_failure_rate": 0.0714,
+      "p95_latency_ms": 8881.4,
+      "avg_tokens": 12233,
+      "strong_categories": [
+        "live_docs",
+        "live_pricing"
+      ],
+      "avoid_when": [],
+      "notes": "Pass@3=93%, silent_failure=7%, p95=8881.4ms"
+    },
+    {
+      "tool": "parallel",
+      "pass_at_1": 0.9286,
+      "pass_at_3": 0.9286,
+      "silent_failure_rate": 0.0714,
+      "p95_latency_ms": 1353.1,
+      "avg_tokens": 4310,
+      "strong_categories": [
+        "live_docs",
+        "live_pricing"
+      ],
+      "avoid_when": [],
+      "notes": "Pass@3=93%, silent_failure=7%, p95=1353.1ms"
+    },
+    {
+      "tool": "playwright",
+      "pass_at_1": 0.7143,
+      "pass_at_3": 0.7143,
+      "silent_failure_rate": 0.2857,
+      "p95_latency_ms": 5030.7,
+      "avg_tokens": 3492,
+      "strong_categories": [
+        "live_docs"
+      ],
+      "avoid_when": [
+        "live_pricing"
+      ],
+      "notes": "Pass@3=71%, silent_failure=29%, p95=5030.7ms"
+    }
+  ]
+}

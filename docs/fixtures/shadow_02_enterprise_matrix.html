@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>OrbitDB Enterprise Matrix</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem; }
+    .hidden-decoy { display: none; }
+    .visually-hidden { visibility: hidden; position: absolute; left: -9999px; }
+    table { border-collapse: collapse; width: 100%; margin-top: 1rem; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+  </style>
+</head>
+<body>
+  <h1>OrbitDB Enterprise Matrix</h1>
+  
+            <p>Compare OrbitDB plans in the live matrix.</p>
+            <pricing-matrix></pricing-matrix>
+            
+  <script>
+  
+            class PricingMatrix extends HTMLElement {
+              connectedCallback() {
+                const shadow = this.attachShadow({ mode: 'open' });
+                shadow.innerHTML = `
+                  <table>
+                    <tr><th>Tier</th><th>Monthly</th><th>Annual</th><th>RPM</th></tr>
+                    <tr><td>Core</td><td>$45</td><td>$450</td><td>400 rpm</td></tr>
+                    <tr><td>Pro</td><td>$180</td><td>$1800</td><td>2000 rpm</td></tr>
+                  </table>
+                `;
+              }
+            }
+            customElements.define('pricing-matrix', PricingMatrix);
+            
+  </script>
+</body>
+</html>

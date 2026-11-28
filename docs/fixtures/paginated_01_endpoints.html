@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>MeshProxy Endpoints</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem; }
+    .hidden-decoy { display: none; }
+    .visually-hidden { visibility: hidden; position: absolute; left: -9999px; }
+    table { border-collapse: collapse; width: 100%; margin-top: 1rem; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+  </style>
+</head>
+<body>
+  <h1>MeshProxy Endpoints</h1>
+  
+            <table id="ep-table">
+              <thead><tr><th>Method</th><th>Path</th><th>RPM</th><th>Auth</th></tr></thead>
+              <tbody id="ep-body">
+                <tr><td>GET</td><td>/api/nodes</td><td>300 rpm</td><td>true</td></tr>
+                <tr><td>POST</td><td>/api/nodes</td><td>60 rpm</td><td>true</td></tr>
+              </tbody>
+            </table>
+            
+  <script>
+  
+            setTimeout(() => {
+              const tbody = document.getElementById('ep-body');
+              const extra = [
+                ['GET', '/api/routes', '500 rpm', 'true'],
+                ['PUT', '/api/routes', '100 rpm', 'true'],
+                ['DELETE', '/api/routes', '30 rpm', 'true'],
+              ];
+              for (const [m, p, r, a] of extra) {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `<td>${m}</td><td>${p}</td><td>${r}</td><td>${a}</td>`;
+                tbody.appendChild(tr);
+              }
+            }, 250);
+            
+  </script>
+</body>
+</html>

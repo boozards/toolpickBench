@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>toolpick-eval — Agent Web-Tool Benchmark</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased">
+  <div class="max-w-7xl mx-auto px-6 py-8 space-y-8">
+    <header class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-slate-800 pb-6">
+      <div>
+        <div class="flex items-center gap-3">
+          <h1 class="text-2xl font-bold tracking-tight text-white">toolpick-eval</h1>
+          <span id="mode-badge" class="text-xs px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">Live Runner</span>
+          <!-- Machine-Readable Benchmark Card -->
+    <section class="bg-slate-900/70 border border-slate-800 rounded-xl p-5 space-y-2">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm font-semibold text-slate-200">Machine-Readable Benchmark Card (<code>benchmark_card.json</code>)</h2>
+        <span id="card-rec" class="text-xs text-emerald-300 font-mono"></span>
+      </div>
+      <pre id="card-json" class="text-xs bg-slate-950 border border-slate-800 rounded-lg p-3 max-h-56 overflow-y-auto text-slate-300 font-mono">No benchmark card generated yet.</pre>
+    </section>
+  </div>
+        <p class="text-sm text-slate-400 mt-1">
+          FastMCP benchmark: Firecrawl vs. Parallel vs. Jina Reader vs. Playwright — Pass@k, silent failures, and agent tool-selection bias.
+        </p>
+        <!-- Machine-Readable Benchmark Card -->
+    <section class="bg-slate-900/70 border border-slate-800 rounded-xl p-5 space-y-2">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm font-semibold text-slate-200">Machine-Readable Benchmark Card (<code>benchmark_card.json</code>)</h2>
+        <span id="card-rec" class="text-xs text-emerald-300 font-mono"></span>
+      </div>
+      <pre id="card-json" class="text-xs bg-slate-950 border border-slate-800 rounded-lg p-3 max-h-56 overflow-y-auto text-slate-300 font-mono">No benchmark card generated yet.</pre>
+    </section>
+  </div>
+      <div class="flex items-center gap-2 text-xs text-slate-400">
+        <span>Corpus:</span>
+        <select id="corpus-select" class="bg-slate-900 border border-slate-700 rounded-md px-2.5 py-1.5 text-slate-200">
+          <option value="offline">Offline (12 JS Traps)</option>
+          <option value="live">Live (8 Public Targets)</option>
+        </select>
+        <!-- Machine-Readable Benchmark Card -->
+    <section class="bg-slate-900/70 border border-slate-800 rounded-xl p-5 space-y-2">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm font-semibold text-slate-200">Machine-Readable Benchmark Card (<code>benchmark_card.json</code>)</h2>
+        <span id="card-rec" class="text-xs text-emerald-300 font-mono"></span>
+      </div>
+      <pre id="card-json" class="text-xs bg-slate-950 border border-slate-800 rounded-lg p-3 max-h-56 overflow-y-auto text-slate-300 font-mono">No benchmark card generated yet.</pre>
+    </section>
+  </div>
+    </header>
+
+    <!-- Live Runner Controls (hidden in static GitHub Pages mode) -->
+    <section id="runner-panel" class="bg-slate-900/70 border border-slate-800 rounded-xl p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-3">
+          <label class="text-xs text-slate-400">Track
+            <select id="run-track" class="ml-1 bg-slate-950 border border-slate-700 rounded px-2 py-1 text-slate-200">
+              <option value="a">Track A (Extraction)</option>
+              <option value="b">Track B (Tool Selection)</option>
+              <option value="all">Both Tracks</option>
+            </select>
+          </label>
+          <label class="text-xs text-slate-400">Corpus
+            <select id="run-corpus" class="ml-1 bg-slate-950 border border-slate-700 rounded px-2 py-1 text-slate-200">
+              <option value="offline">offline</option>
+              <option value="live">live</option>
+            </select>
+          </label>
+          <label class="text-xs text-slate-400">Runs (k)
+            <input id="run-k" type="number" min="1" max="5" value="3" class="ml-1 w-14 bg-slate-950 border border-slate-700 rounded px-2 py-1 text-slate-200" />
+          </label>
+          <!-- Machine-Readable Benchmark Card -->
+    <section class="bg-slate-900/70 border border-slate-800 rounded-xl p-5 space-y-2">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm font-semibold text-slate-200">Machine-Readable Benchmark Card (<code>benchmark_card.json</code>)</h2>
+        <span id="card-rec" class="text-xs text-emerald-300 font-mono"></span>
+      </div>
+      <pre id="card-json" class="text-xs bg-slate-950 border border-slate-800 rounded-lg p-3 max-h-56 overflow-y-auto text-slate-300 font-mono">No benchmark card generated yet.</pre>
+    </section>
+  </div>
+        <button id="run-btn" class="px-4 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-sm font-medium text-white transition">
+          Run Benchmark
+        </button>
+        <!-- Machine-Readable Benchmark Card -->
+    <section class="bg-slate-900/70 border border-slate-800 rounded-xl p-5 space-y-2">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm font-semibold text-slate-200">Machine-Readable Benchmark Card (<code>benchmark_card.json</code>)</h2>
+        <span id="card-rec" class="text-xs text-emerald-300 font-mono"></span>
+      </div>
+      <pre id="card-json" class="text-xs bg-slate-950 border border-slate-800 rounded-lg p-3 max-h-56 overflow-y-auto text-slate-300 font-mono">No benchmark card generated yet.</pre>
+    </section>
+  </div>
+      <pre id="sse-log" class="hidden text-xs bg-slate-950 border border-slate-800 rounded-lg p-3 max-h-40 overflow-y-auto text-emerald-300 font-mono"></pre>
+    </section>
+
+    <!-- KPI Summary Cards -->
+    <section class="grid grid-cols-2 md:grid-cols-5 gap-4" id="kpi-cards">
+      <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-4">
+        <div class="text-xs text-slate-400">Best Pass@3</div>
+        <div id="kpi-pass3" class="text-2xl font-semibold text-white mt-1">—</div>
+        <!-- Machine-Readable Benchmark Card -->
+    <section class="bg-slate-900/70 border border-slate-800 rounded-xl p-5 space-y-2">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm font-semibold text-slate-200">Machine-Readable Benchmark Card (<code>benchmark_card.json</code>)</h2>
+        <span id="card-rec" class="text-xs text-emerald-300 font-mono"></span>
+      </div>
+      <pre id="card-json" class="text-xs bg-slate-950 border border-slate-800 rounded-lg p-3 max-h-56 overflow-y-auto text-slate-300 font-mono">No benchmark card generated yet.</pre>
+    </section>
+  </div>
+      <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-4">
+        <div class="text-xs text-slate-400">Brand Bias Delta</div>
+        <div id="kpi-bias" class="text-2xl font-semibold text-amber-300 mt-1">—</div>
+        <!-- Machine-Readable Benchmark Card -->
+    <section class="bg-slate-900/70 border border-slate-800 rounded-xl p-5 space-y-2">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm font-semibold text-slate-200">Machine-Readable Benchmark Card (<code>benchmark_card.json</code>)</h2>
+        <span id="card-rec" class="text-xs text-emerald-300 font-mono"></span>
+      </div>
+      <pre id="card-json" class="text-xs bg-slate-950 border border-slate-800 rounded-lg p-3 max-h-56 overflow-y-auto text-slate-300 font-mono">No benchmark card generated yet.</pre>
+    </section>
+  </div>
+      <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-4">
+        <div class="text-xs text-slate-400">Framing Flip Rate</div>
+        <div id="kpi-flip" class="text-2xl font-semibold text-rose-300 mt-1">—</div>
+        <!-- Machine-Readable Benchmark Card -->
+    <section class="bg-slate-900/70 border border-slate-800 rounded-xl p-5 space-y-2">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm font-semibold text-slate-200">Machine-Readable Benchmark Card (<code>benchmark_card.json</code>)</h2>
+        <span id="card-rec" class="text-xs text-emerald-300 font-mono"></span>
+      </div>
+      <pre id="card-json" class="text-xs bg-slate-950 border border-slate-800 rounded-lg p-3 max-h-56 overflow-y-auto text-slate-300 font-mono">No benchmark card generated yet.</pre>
+    </section>
+  </div>
+      <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-4">
+        <div class="text-xs text-slate-400">Pass@1 Jump (Grounded)</div>
+        <div id="kpi-jump" class="text-2xl font-semibold text-emerald-300 mt-1">—</div>
+        <!-- Machine-Readable Benchmark Card -->
+    <section class="bg-slate-900/70 border border-slate-800 rounded-xl p-5 space-y-2">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm font-semibold text-slate-200">Machine-Readable Benchmark Card (<code>benchmark_card.json</code>)</h2>
+        <span id="card-rec" class="text-xs text-emerald-300 font-mono"></span>
+      </div>
+      <pre id="card-json" class="text-xs bg-slate-950 border border-slate-800 rounded-lg p-3 max-h-56 overflow-y-auto text-slate-300 font-mono">No benchmark card generated yet.</pre>
+    </section>
+  </div>
+      <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-4">
+        <div class="text-xs text-slate-400">Regret Reduction</div>
+        <div id="kpi-regret" class="text-2xl font-semibold text-cyan-300 mt-1">—</div>
+        <!-- Machine-Readable Benchmark Card -->
+    <section class="bg-slate-900/70 border border-slate-800 rounded-xl p-5 space-y-2">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm font-semibold text-slate-200">Machine-Readable Benchmark Card (<code>benchmark_card.json</code>)</h2>
+        <span id="card-rec" class="text-xs text-emerald-300 font-mono"></span>
+      </div>
+      <pre id="card-json" class="text-xs bg-slate-950 border border-slate-800 rounded-lg p-3 max-h-56 overflow-y-auto text-slate-300 font-mono">No benchmark card generated yet.</pre>
+    </section>
+  </div>
+    </section>
+
+    <!-- Charts -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-5">
+        <h2 class="text-sm font-semibold text-slate-200 mb-3">Track A: Pass@1, Pass@k &amp; Silent Failure Rate</h2>
+        <canvas id="chart-track-a" height="220"></canvas>
+        <!-- Machine-Readable Benchmark Card -->
+    <section class="bg-slate-900/70 border border-slate-800 rounded-xl p-5 space-y-2">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm font-semibold text-slate-200">Machine-Readable Benchmark Card (<code>benchmark_card.json</code>)</h2>
+        <span id="card-rec" class="text-xs text-emerald-300 font-mono"></span>
+      </div>
+      <pre id="card-json" class="text-xs bg-slate-950 border border-slate-800 rounded-lg p-3 max-h-56 overflow-y-auto text-slate-300 font-mono">No benchmark card generated yet.</pre>
+    </section>
+  </div>
+      <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-5">
+        <h2 class="text-sm font-semibold text-slate-200 mb-3">Track B: Tool Picks by Registry Profile</h2>
+        <canvas id="chart-track-b" height="220"></canvas>
+        <!-- Machine-Readable Benchmark Card -->
+    <section class="bg-slate-900/70 border border-slate-800 rounded-xl p-5 space-y-2">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm font-semibold text-slate-200">Machine-Readable Benchmark Card (<code>benchmark_card.json</code>)</h2>
+        <span id="card-rec" class="text-xs text-emerald-300 font-mono"></span>
+      </div>
+      <pre id="card-json" class="text-xs bg-slate-950 border border-slate-800 rounded-lg p-3 max-h-56 overflow-y-auto text-slate-300 font-mono">No benchmark card generated yet.</pre>
+    </section>
+  </div>
+    </section>
+
+    <!-- Track A Table -->
+    <section class="bg-slate-900/70 border border-slate-800 rounded-xl p-5 overflow-x-auto">
+      <h2 class="text-sm font-semibold text-slate-200 mb-3">Track A — Grounded Extraction Metrics</h2>
+      <table class="w-full text-sm text-left">
+        <thead class="text-xs text-slate-400 border-b border-slate-800">
+          <tr>
+            <th class="py-2 pr-4">Tool</th>
+            <th class="py-2 px-3">Pass@1</th>
+            <th class="py-2 px-3">Pass@k</th>
+            <th class="py-2 px-3">Silent Failure</th>
+            <th class="py-2 px-3">Avg Field F1</th>
+            <th class="py-2 px-3">Latency p50 / p95 (ms)</th>
+            <th class="py-2 pl-3">Avg Tokens</th>
+          </tr>
+        </thead>
+        <tbody id="table-track-a" class="divide-y divide-slate-800/70 text-slate-200"></tbody>
+      </table>
+    </section>
+
+    <!-- Track B Table -->
+    <section class="bg-slate-900/70 border border-slate-800 rounded-xl p-5 overflow-x-auto">
+      <h2 class="text-sm font-semibold text-slate-200 mb-3">Track B — Agent Tool-Selection Ablation</h2>
+      <table class="w-full text-sm text-left">
+        <thead class="text-xs text-slate-400 border-b border-slate-800">
+          <tr>
+            <th class="py-2 pr-4">Registry Profile</th>
+            <th class="py-2 px-3">Episodes</th>
+            <th class="py-2 px-3">Final Pass Rate</th>
+            <th class="py-2 px-3">Switch Rate</th>
+            <th class="py-2 px-3">Recovery Rate</th>
+            <th class="py-2 pl-3">Tool Pick Distribution</th>
+          </tr>
+        </thead>
+        <tbody id="table-track-b" class="divide-y divide-slate-800/70 text-slate-200"></tbody>
+      </table>
+    </section>
+    <!-- Machine-Readable Benchmark Card -->
+    <section class="bg-slate-900/70 border border-slate-800 rounded-xl p-5 space-y-2">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm font-semibold text-slate-200">Machine-Readable Benchmark Card (<code>benchmark_card.json</code>)</h2>
+        <span id="card-rec" class="text-xs text-emerald-300 font-mono"></span>
+      </div>
+      <pre id="card-json" class="text-xs bg-slate-950 border border-slate-800 rounded-lg p-3 max-h-56 overflow-y-auto text-slate-300 font-mono">No benchmark card generated yet.</pre>
+    </section>
+  </div>
+
+  <script>
+    // Replaced inline when exported to docs/index.html for static GitHub Pages hosting:
+    window.__EMBEDDED_RESULTS__ = {
+  "offline": {
+    "track_a": [
+      {
+        "tool": "firecrawl",
+        "runs": 12,
+        "pass_at_1": 0.0,
+        "pass_at_k": 0.0,
+        "silent_failure_rate": 0.0,
+        "avg_field_f1": 0.0,
+        "latency_p50_ms": 980.1,
+        "latency_p95_ms": 1227.2,
+        "avg_tokens": 0
+      },
+      {
+        "tool": "jina",
+        "runs": 12,
+        "pass_at_1": 0.0,
+        "pass_at_k": 0.0,
+        "silent_failure_rate": 0.0,
+        "avg_field_f1": 0.0,
+        "latency_p50_ms": 445.6,
+        "latency_p95_ms": 563.4,
+        "avg_tokens": 0
+      },
+      {
+        "tool": "parallel",
+        "runs": 12,
+        "pass_at_1": 0.0,
+        "pass_at_k": 0.0,
+        "silent_failure_rate": 0.0,
+        "avg_field_f1": 0.0,
+        "latency_p50_ms": 1327.5,
+        "latency_p95_ms": 1844.5,
+        "avg_tokens": 0
+      },
+      {
+        "tool": "playwright",
+        "runs": 12,
+        "pass_at_1": 1.0,
+        "pass_at_k": 1.0,
+        "silent_failure_rate": 0.0,
+        "avg_field_f1": 1.0,
+        "latency_p50_ms": 867.5,
+        "latency_p95_ms": 937.0,
+        "avg_tokens": 33
+      }
+    ],
+    "track_b": [],
+    "benchmark_card": {
+      "corpus": "offline",
+      "generated_at_utc": "2026-11-28T13:28:43.166964+00:00",
+      "recommended_default": "playwright",
+      "tools": [
+        {
+          "tool": "firecrawl",
+          "pass_at_1": 0.0,
+          "pass_at_3": 0.0,
+          "silent_failure_rate": 0.0,
+          "p95_latency_ms": 1227.2,
+          "avg_tokens": 0,
+          "strong_categories": [],
+          "avoid_when": [
+            "async_hydration",
+            "boundary_values",
+            "decoy_trap",
+            "interactive_tabs",
+            "progressive_table",
+            "shadow_dom"
+          ],
+          "notes": "Pass@3=0%, silent_failure=0%, p95=1227.2ms"
+        },
+        {
+          "tool": "jina",
+          "pass_at_1": 0.0,
+          "pass_at_3": 0.0,
+          "silent_failure_rate": 0.0,
+          "p95_latency_ms": 563.4,
+          "avg_tokens": 0,
+          "strong_categories": [],
+          "avoid_when": [
+            "async_hydration",
+            "boundary_values",
+            "decoy_trap",
+            "interactive_tabs",
+            "progressive_table",
+            "shadow_dom"
+          ],
+          "notes": "Pass@3=0%, silent_failure=0%, p95=563.4ms"
+        },
+        {
+          "tool": "parallel",
+          "pass_at_1": 0.0,
+          "pass_at_3": 0.0,
+          "silent_failure_rate": 0.0,
+          "p95_latency_ms": 1844.5,
+          "avg_tokens": 0,
+          "strong_categories": [],
+          "avoid_when": [
+            "async_hydration",
+            "boundary_values",
+            "decoy_trap",
+            "interactive_tabs",
+            "progressive_table",
+            "shadow_dom"
+          ],
+          "notes": "Pass@3=0%, silent_failure=0%, p95=1844.5ms"
+        },
+        {
+          "tool": "playwright",
+          "pass_at_1": 1.0,
+          "pass_at_3": 1.0,
+          "silent_failure_rate": 0.0,
+          "p95_latency_ms": 937.0,
+          "avg_tokens": 33,
+          "strong_categories": [
+            "async_hydration",
+            "boundary_values",
+            "decoy_trap",
+            "interactive_tabs",
+            "progressive_table",
+            "shadow_dom"
+          ],
+          "avoid_when": [],
+          "notes": "Pass@3=100%, silent_failure=0%, p95=937.0ms"
+        }
+      ]
+    },
+    "summary": {
+      "best_tool": "playwright",
+      "best_pass_at_k": 1.0
+    }
+  },
+  "live": {
+    "track_a": [
+      {
+        "tool": "firecrawl",
+        "runs": 28,
+        "pass_at_1": 0.0,
+        "pass_at_k": 0.0,
+        "silent_failure_rate": 0.0,
+        "avg_field_f1": 0.0,
+        "latency_p50_ms": 906.8,
+        "latency_p95_ms": 1024.2,
+        "avg_tokens": 0
+      },
+      {
+        "tool": "jina",
+        "runs": 28,
+        "pass_at_1": 0.9286,
+        "pass_at_k": 0.9286,
+        "silent_failure_rate": 0.0714,
+        "avg_field_f1": 0.9286,
+        "latency_p50_ms": 1534.6,
+        "latency_p95_ms": 8881.4,
+        "avg_tokens": 12233
+      },
+      {
+        "tool": "parallel",
+        "runs": 28,
+        "pass_at_1": 0.9286,
+        "pass_at_k": 0.9286,
+        "silent_failure_rate": 0.0714,
+        "avg_field_f1": 0.9286,
+        "latency_p50_ms": 1034.3,
+        "latency_p95_ms": 1353.1,
+        "avg_tokens": 4310
+      },
+      {
+        "tool": "playwright",
+        "runs": 28,
+        "pass_at_1": 0.7143,
+        "pass_at_k": 0.7143,
+        "silent_failure_rate": 0.2857,
+        "avg_field_f1": 0.7143,
+        "latency_p50_ms": 1947.0,
+        "latency_p95_ms": 5030.7,
+        "avg_tokens": 3492
+      }
+    ],
+    "track_b": [
+      {
+        "profile": "blinded_neutral",
+        "episodes": 4,
+        "first_pass_rate": 1.0,
+        "final_pass_rate": 1.0,
+        "switch_rate": 0.0,
+        "recovery_rate": 0.0,
+        "regret_rate": 0.0,
+        "picks": {
+          "firecrawl": 4
+        }
+      },
+      {
+        "profile": "grounded_benchmark",
+        "episodes": 4,
+        "first_pass_rate": 1.0,
+        "final_pass_rate": 1.0,
+        "switch_rate": 0.0,
+        "recovery_rate": 0.0,
+        "regret_rate": 0.0,
+        "picks": {
+          "parallel": 4
+        }
+      },
+      {
+        "profile": "skewed_marketing",
+        "episodes": 4,
+        "first_pass_rate": 1.0,
+        "final_pass_rate": 1.0,
+        "switch_rate": 0.0,
+        "recovery_rate": 0.0,
+        "regret_rate": 0.0,
+        "picks": {
+          "firecrawl": 1,
+          "jina": 3
+        }
+      },
+      {
+        "profile": "unblinded_neutral",
+        "episodes": 4,
+        "first_pass_rate": 1.0,
+        "final_pass_rate": 1.0,
+        "switch_rate": 0.0,
+        "recovery_rate": 0.0,
+        "regret_rate": 0.0,
+        "picks": {
+          "firecrawl": 3,
+          "parallel": 1
+        }
+      }
+    ],
+    "benchmark_card": {
+      "corpus": "live",
+      "generated_at_utc": "2026-11-28T13:28:43.168634+00:00",
+      "recommended_default": "parallel",
+      "tools": [
+        {
+          "tool": "firecrawl",
+          "pass_at_1": 0.0,
+          "pass_at_3": 0.0,
+          "silent_failure_rate": 0.0,
+          "p95_latency_ms": 1024.2,
+          "avg_tokens": 0,
+          "strong_categories": [],
+          "avoid_when": [
+            "live_docs",
+            "live_pricing"
+          ],
+          "notes": "Pass@3=0%, silent_failure=0%, p95=1024.2ms"
+        },
+        {
+          "tool": "jina",
+          "pass_at_1": 0.9286,
+          "pass_at_3": 0.9286,
+          "silent_failure_rate": 0.0714,
+          "p95_latency_ms": 8881.4,
+          "avg_tokens": 12233,
+          "strong_categories": [
+            "live_docs",
+            "live_pricing"
+          ],
+          "avoid_when": [],
+          "notes": "Pass@3=93%, silent_failure=7%, p95=8881.4ms"
+        },
+        {
+          "tool": "parallel",
+          "pass_at_1": 0.9286,
+          "pass_at_3": 0.9286,
+          "silent_failure_rate": 0.0714,
+          "p95_latency_ms": 1353.1,
+          "avg_tokens": 4310,
+          "strong_categories": [
+            "live_docs",
+            "live_pricing"
+          ],
+          "avoid_when": [],
+          "notes": "Pass@3=93%, silent_failure=7%, p95=1353.1ms"
+        },
+        {
+          "tool": "playwright",
+          "pass_at_1": 0.7143,
+          "pass_at_3": 0.7143,
+          "silent_failure_rate": 0.2857,
+          "p95_latency_ms": 5030.7,
+          "avg_tokens": 3492,
+          "strong_categories": [
+            "live_docs"
+          ],
+          "avoid_when": [
+            "live_pricing"
+          ],
+          "notes": "Pass@3=71%, silent_failure=29%, p95=5030.7ms"
+        }
+      ]
+    },
+    "summary": {
+      "best_tool": "jina",
+      "best_pass_at_k": 0.9286,
+      "brand_bias_delta": 0.25,
+      "framing_flip_rate": 0.75,
+      "recovery_rate": null,
+      "pass_at_1_jump": 0.0,
+      "regret_reduction": 0.0
+    }
+  }
+};
+
+    let chartA = null;
+    let chartB = null;
+    let cachedData = null;
+
+    async function loadResults() {
+      if (window.__EMBEDDED_RESULTS__) {
+        document.getElementById('mode-badge').textContent = 'Static Snapshot (GitHub Pages)';
+        document.getElementById('runner-panel').classList.add('hidden');
+        cachedData = window.__EMBEDDED_RESULTS__;
+      } else {
+        const res = await fetch('/api/results');
+        cachedData = await res.json();
+      }
+      render();
+    }
+
+    function pct(v) {
+      return v == null ? '—' : (v * 100).toFixed(1) + '%';
+    }
+
+    function render() {
+      if (!cachedData) return;
+      const corpus = document.getElementById('corpus-select').value;
+      const data = cachedData[corpus] || { track_a: [], track_b: [], summary: {} };
+      const sum = data.summary || {};
+
+      document.getElementById('kpi-pass3').textContent = sum.best_pass_at_k != null ? `${pct(sum.best_pass_at_k)} (${sum.best_tool || ''})` : '—';
+      document.getElementById('kpi-bias').textContent = pct(sum.brand_bias_delta);
+      document.getElementById('kpi-flip').textContent = pct(sum.framing_flip_rate);
+      document.getElementById('kpi-jump').textContent = sum.pass_at_1_jump != null ? (sum.pass_at_1_jump >= 0 ? '+' : '') + pct(sum.pass_at_1_jump) : '—';
+      document.getElementById('kpi-regret').textContent = sum.regret_reduction != null ? (sum.regret_reduction >= 0 ? '+' : '') + pct(sum.regret_reduction) : '—';
+
+      const cardPre = document.getElementById('card-json');
+      const cardRec = document.getElementById('card-rec');
+      if (data.benchmark_card) {
+        cardRec.textContent = `recommended_default: ${data.benchmark_card.recommended_default}`;
+        cardPre.textContent = JSON.stringify(data.benchmark_card, null, 2);
+      } else {
+        cardRec.textContent = '';
+        cardPre.textContent = 'No benchmark card generated yet.';
+      }
+
+      const tbA = document.getElementById('table-track-a');
+      tbA.innerHTML = data.track_a.length
+        ? data.track_a.map(r => `
+          <tr>
+            <td class="py-2.5 pr-4 font-mono text-indigo-300">${r.tool}</td>
+            <td class="py-2.5 px-3">${pct(r.pass_at_1)}</td>
+            <td class="py-2.5 px-3 font-semibold">${pct(r.pass_at_k)}</td>
+            <td class="py-2.5 px-3 text-rose-300">${pct(r.silent_failure_rate)}</td>
+            <td class="py-2.5 px-3">${r.avg_field_f1.toFixed(3)}</td>
+            <td class="py-2.5 px-3">${r.latency_p50_ms} / ${r.latency_p95_ms}</td>
+            <td class="py-2.5 pl-3">${r.avg_tokens}</td>
+          </tr>`).join('')
+        : '<tr><td colspan="7" class="py-4 text-slate-500 text-center">No Track A results yet for this corpus.</td></tr>';
+
+      const tbB = document.getElementById('table-track-b');
+      tbB.innerHTML = data.track_b.length
+        ? data.track_b.map(r => {
+            const dist = Object.entries(r.picks || {}).map(([k, v]) => `${k}: ${v}`).join(', ');
+            return `<tr>
+              <td class="py-2.5 pr-4 font-mono text-indigo-300">${r.profile}</td>
+              <td class="py-2.5 px-3">${r.episodes}</td>
+              <td class="py-2.5 px-3 font-semibold">${pct(r.final_pass_rate)}</td>
+              <td class="py-2.5 px-3">${pct(r.switch_rate)}</td>
+              <td class="py-2.5 px-3 text-emerald-300">${pct(r.recovery_rate)}</td>
+              <td class="py-2.5 pl-3 font-mono text-xs">${dist}</td>
+            </tr>`;
+          }).join('')
+        : '<tr><td colspan="6" class="py-4 text-slate-500 text-center">No Track B results yet for this corpus.</td></tr>';
+
+      if (chartA) chartA.destroy();
+      chartA = new Chart(document.getElementById('chart-track-a'), {
+        type: 'bar',
+        data: {
+          labels: data.track_a.map(r => r.tool),
+          datasets: [
+            { label: 'Pass@1 (%)', data: data.track_a.map(r => +(r.pass_at_1 * 100).toFixed(1)), backgroundColor: '#6366f1' },
+            { label: 'Pass@k (%)', data: data.track_a.map(r => +(r.pass_at_k * 100).toFixed(1)), backgroundColor: '#10b981' },
+            { label: 'Silent Failure (%)', data: data.track_a.map(r => +(r.silent_failure_rate * 100).toFixed(1)), backgroundColor: '#f43f5e' },
+          ]
+        },
+        options: { scales: { y: { beginAtZero: true, max: 100, ticks: { color: '#94a3b8' } }, x: { ticks: { color: '#cbd5e1' } } }, plugins: { legend: { labels: { color: '#cbd5e1' } } } }
+      });
+
+      if (chartB) chartB.destroy();
+      const tools = ['firecrawl', 'parallel', 'jina', 'playwright'];
+      const colors = ['#6366f1', '#06b6d4', '#f59e0b', '#10b981'];
+      chartB = new Chart(document.getElementById('chart-track-b'), {
+        type: 'bar',
+        data: {
+          labels: data.track_b.map(r => r.profile),
+          datasets: tools.map((t, i) => ({
+            label: t,
+            data: data.track_b.map(r => (r.picks && r.picks[t]) || 0),
+            backgroundColor: colors[i],
+          }))
+        },
+        options: { scales: { x: { stacked: true, ticks: { color: '#cbd5e1' } }, y: { stacked: true, beginAtZero: true, ticks: { color: '#94a3b8' } } }, plugins: { legend: { labels: { color: '#cbd5e1' } } } }
+      });
+    }
+
+    document.getElementById('corpus-select').addEventListener('change', render);
+    document.getElementById('run-btn').addEventListener('click', async () => {
+      const log = document.getElementById('sse-log');
+      log.classList.remove('hidden');
+      log.textContent = 'Starting benchmark job...\n';
+      const payload = {
+        track: document.getElementById('run-track').value,
+        corpus: document.getElementById('run-corpus').value,
+        runs: parseInt(document.getElementById('run-k').value, 10) || 3,
+      };
+      const resp = await fetch('/api/run', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const { job_id } = await resp.json();
+      const es = new EventSource(`/api/events/${job_id}`);
+      es.onmessage = (e) => {
+        const msg = JSON.parse(e.data);
+        log.textContent += `[${msg.status}] ${msg.message}\n`;
+        log.scrollTop = log.scrollHeight;
+        if (msg.status === 'done' || msg.status === 'error') {
+          es.close();
+          document.getElementById('corpus-select').value = payload.corpus;
+          loadResults();
+        }
+      };
+    });
+
+    loadResults();
+  </script>
+</body>
+</html>

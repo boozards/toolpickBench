@@ -132,6 +132,41 @@ def _gemini_safe_schema(schema: dict[str, Any]) -> dict[str, Any]:
     return cleaned
 
 
+def parse_live_heuristic(task: TaskSpec, content: str) -> dict[str, Any]:
+    """Deterministic fallback parser for live SaaS pricing/API docs (zero LLM quota)."""
+    base = parse_deterministic(task, content)
+    if base["tiers"] or base["endpoints"]:
+        return base
+
+    tiers: list[dict[str, Any]] = []
+    seen_names: set[str] = set()
+    tier_keywords = (
+        "free", "hobby", "starter", "launch", "standard", "growth",
+        "pro", "team", "scale", "business", "enterprise", "paid",
+    )
+    lines = [ln.strip() for ln in content.splitlines() if ln.strip()]
+    for idx, line in enumerate(lines):
+        low = line.lower().lstrip("#*- ").strip()
+        for kw in tier_keywords:
+            if low == kw or low.startswith(f"{kw} ") or low.startswith(f"{kw}:"):
+                window = " ".join(lines[idx : idx + 5])
+                m = re.search(r"\$([0-9]+(?:\.[0-9]+)?)", window)
+                price = float(m.group(1)) if m else (0.0 if kw == "free" else None)
+                if kw not in seen_names:
+                    seen_names.add(kw)
+                    tiers.append({
+                        "name": kw.title(),
+                        "monthly_price_usd": price,
+                        "annual_price_usd": None,
+                        "requests_per_min": None,
+                        "notes": window[:120],
+                    })
+                break
+
+    base["tiers"] = tiers
+    return base
+
+
 def parse_with_gemini(task: TaskSpec, content: str, model: str | None = None) -> dict[str, Any] | None:
     """Use Gemini structured output to normalize messy live-web markdown into ExtractedPayload."""
     api_key = os.environ.get("GEMINI_API_KEY", "")

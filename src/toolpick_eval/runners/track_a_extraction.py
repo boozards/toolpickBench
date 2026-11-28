@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from toolpick_eval.extractor_parser import parse_deterministic, parse_with_gemini
+from toolpick_eval.extractor_parser import parse_deterministic, parse_live_heuristic
 from toolpick_eval.extractors import (
     BaseExtractor,
     FirecrawlExtractor,
@@ -72,7 +72,7 @@ async def run_track_a(
                             parsed = (
                                 parse_deterministic(task, res.content)
                                 if corpus == "offline"
-                                else parse_with_gemini(task, res.content)
+                                else parse_live_heuristic(task, res.content)
                             )
                         else:
                             parsed = None

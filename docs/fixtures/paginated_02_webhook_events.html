@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>HookStream Delivery Tiers</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem; }
+    .hidden-decoy { display: none; }
+    .visually-hidden { visibility: hidden; position: absolute; left: -9999px; }
+    table { border-collapse: collapse; width: 100%; margin-top: 1rem; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+  </style>
+</head>
+<body>
+  <h1>HookStream Delivery Tiers</h1>
+  
+            <table>
+              <thead><tr><th>Tier</th><th>Monthly</th><th>Annual</th><th>RPM</th></tr></thead>
+              <tbody id="tier-body">
+                <tr><td>Hobby</td><td>$0</td><td>$0</td><td>60 rpm</td></tr>
+                <tr><td>Indie</td><td>$25</td><td>$250</td><td>300 rpm</td></tr>
+              </tbody>
+            </table>
+            
+  <script>
+  
+            setTimeout(() => {
+              const tbody = document.getElementById('tier-body');
+              const extra = [
+                ['Business', '$120', '$1200', '1800 rpm'],
+                ['Dedicated', '$450', '$4500', '9000 rpm'],
+              ];
+              for (const [n, m, a, r] of extra) {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `<td>${n}</td><td>${m}</td><td>${a}</td><td>${r}</td>`;
+                tbody.appendChild(tr);
+              }
+            }, 250);
+            
+  </script>
+</body>
+</html>

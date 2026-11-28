@@ -12,6 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 FIXTURES_DIR = ROOT / "corpus" / "fixtures"
+DOCS_FIXTURES_DIR = ROOT / "docs" / "fixtures"
 ORACLE_DIR = ROOT / "corpus" / "oracle_specs"
 OFFLINE_MANIFEST = ROOT / "corpus" / "offline_tasks.json"
 
@@ -492,6 +493,7 @@ def build_cases() -> list[dict]:
 
 def main() -> None:
     FIXTURES_DIR.mkdir(parents=True, exist_ok=True)
+    DOCS_FIXTURES_DIR.mkdir(parents=True, exist_ok=True)
     ORACLE_DIR.mkdir(parents=True, exist_ok=True)
 
     cases = build_cases()
@@ -500,6 +502,7 @@ def main() -> None:
     for case in cases:
         tid = case["task_id"]
         (FIXTURES_DIR / f"{tid}.html").write_text(case["html"], encoding="utf-8")
+        (DOCS_FIXTURES_DIR / f"{tid}.html").write_text(case["html"], encoding="utf-8")
         (ORACLE_DIR / f"{tid}.json").write_text(
             json.dumps(case["oracle"], indent=2), encoding="utf-8"
         )
