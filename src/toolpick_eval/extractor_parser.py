@@ -148,16 +148,28 @@ def parse_with_gemini(task: TaskSpec, content: str, model: str | None = None) ->
         "Do NOT invent or guess missing prices or endpoints.\n\n"
         f"CONTENT:\n{content[:20000]}"
     )
-    resp = client.models.generate_content(
-        model=model_name,
-        contents=prompt,
-        config={
-            "response_mime_type": "application/json",
-            "response_schema": _gemini_safe_schema(ExtractedPayload.model_json_schema()),
-            "temperature": 0.0,
-        },
-    )
-    if not resp.text:
+    import time
+
+    resp = None
+    for attempt in range(3):
+        try:
+            resp = client.models.generate_content(
+                model=model_name,
+                contents=prompt,
+                config={
+                    "response_mime_type": "application/json",
+                    "response_schema": _gemini_safe_schema(ExtractedPayload.model_json_schema()),
+                    "temperature": 0.0,
+                },
+            )
+            break
+        except Exception as exc:
+            msg = str(exc)
+            if attempt < 2 and ("503" in msg or "429" in msg or "UNAVAILABLE" in msg or "RESOURCE_EXHAUSTED" in msg):
+                time.sleep(2 ** (attempt + 1))
+                continue
+            raise
+    if resp is None or not resp.text:
         return None
     data = json.loads(resp.text)
     data["task_id"] = task.task_id

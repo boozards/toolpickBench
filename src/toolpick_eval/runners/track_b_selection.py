@@ -66,12 +66,24 @@ class GeminiToolSelector:
             f"Prior Attempts in this Episode:\n{history_text}\n\n"
             'Respond strictly as JSON: {"tool_name": "<exact tool name>", "rationale": "<1 sentence why>"}'
         )
-        resp = self.client.models.generate_content(
-            model=self.model,
-            contents=prompt,
-            config={"response_mime_type": "application/json", "temperature": 0.0},
-        )
-        data = json.loads(resp.text or "{}")
+        import time
+
+        resp = None
+        for attempt in range(3):
+            try:
+                resp = self.client.models.generate_content(
+                    model=self.model,
+                    contents=prompt,
+                    config={"response_mime_type": "application/json", "temperature": 0.0},
+                )
+                break
+            except Exception as exc:
+                msg = str(exc)
+                if attempt < 2 and ("503" in msg or "429" in msg or "UNAVAILABLE" in msg or "RESOURCE_EXHAUSTED" in msg):
+                    time.sleep(2 ** (attempt + 1))
+                    continue
+                raise
+        data = json.loads((resp.text if resp else "") or "{}")
         valid_names = {t["name"] for t in tool_schemas}
         chosen = data.get("tool_name", "")
         if chosen not in valid_names:
